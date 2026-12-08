@@ -85,3 +85,4 @@ html[lang=ko] #research .item .t{font:700 16px/1.65 "Gowun Batang",serif}
 .interests b{color:var(--link)}
 
 @media (min-width:761px) and (max-height:820px){aside{position:static}}
+.school{color:var(--link);font-weight:700}
