@@ -84,5 +84,5 @@ html[lang=ko] #research .item .t{font:700 16px/1.65 "Gowun Batang",serif}
 .interests{font-size:14px;color:var(--muted);margin-top:-4px}
 .interests b{color:var(--link)}
 
-/* 12-10: 낮은 화면에서도 사진 고정 유지 */
+@media (min-width:761px) and (max-height:820px){aside{position:static}}
 .school{color:var(--link);font-weight:700}
