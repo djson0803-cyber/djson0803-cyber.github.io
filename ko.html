@@ -6,10 +6,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&amp;family=Gowun+Batang:wght@400;700&amp;family=Nanum+Gothic:wght@400;700&amp;display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<meta name="description" content="이동엽 — 컴퓨터공학·HCI를 연구하는 고등학생. AI는 학습자에게 얼마나 알려 주어야 할까?">
+<meta property="og:type" content="website">
+<meta property="og:title" content="이동엽">
+<meta property="og:description" content="이동엽 — 컴퓨터공학·HCI를 연구하는 고등학생. AI는 학습자에게 얼마나 알려 주어야 할까?">
+<meta property="og:url" content="https://djson0803-cyber.github.io/ko.html">
+<meta property="og:image" content="https://djson0803-cyber.github.io/assets/img/profile.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0d0c12">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<div class="bar"><div class="in"><span>이동엽</span><span><a href="index.html">English</a><a class="on" href="ko.html">한국어</a></span></div></div>
+<header class="hero">
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <p class="kicker">Computer Science · Human–AI Interaction</p>
+    <p class="hero-name">이동엽<small>Dong Yeop Lee</small></p>
+    <p class="hero-q">AI는 학습자에게 얼마나 알려 주어야 할까?<br>사람과 AI가 함께 만들 때 무엇이 달라질까?</p>
+    <div class="hero-cta"><a class="btn" href="#research">연구 보기</a><a class="btn ghost" href="assets/cv/CV_DongYeopLee_ko.pdf">이력서 (PDF)</a></div>
+  </div>
+  <div class="hero-legend" aria-hidden="true"><i class="h"></i>사람<i class="a"></i>AI</div>
+  <a class="scroll-cue" href="#content" aria-label="내용으로 내려가기"></a>
+</header>
+<div class="bar" id="content"><div class="in"><span>이동엽</span><span><a href="index.html">English</a><a class="on" href="ko.html">한국어</a></span></div></div>
 <div class="wrap">
   <aside>
     <img class="photo" src="assets/img/profile.jpg" alt="이동엽">
@@ -92,5 +112,6 @@
   </main>
 </div>
 <footer class="foot"><div class="in">최종 수정: 2026.12.08</div></footer>
+<script type="module" src="assets/js/hero.js"></script>
 </body>
 </html>
