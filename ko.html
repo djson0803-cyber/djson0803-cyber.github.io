@@ -1,160 +1,378 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-<title>이동엽</title>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&amp;family=Gowun+Batang:wght@400;700&amp;family=Nanum+Gothic:wght@400;700&amp;display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b13">
+  <title>이동엽 · 사람과 AI의 상호작용</title>
+  <meta name="description" content="마이폴학교 신동호연구실 이동엽의 연구와 프로젝트. AI의 글쓰기 피드백과 학습자의 교정, 사람과 AI의 공동 창작을 연구합니다.">
+  <link rel="canonical" href="https://djson0803-cyber.github.io/ko.html">
+  <link rel="alternate" hreflang="en" href="https://djson0803-cyber.github.io/">
+  <link rel="alternate" hreflang="ko" href="https://djson0803-cyber.github.io/ko.html">
+  <link rel="alternate" hreflang="x-default" href="https://djson0803-cyber.github.io/">
+  <link rel="icon" href="assets/img/knot.svg" type="image/svg+xml">
+  <meta property="og:type" content="profile">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="이동엽 · 사람과 AI의 상호작용">
+  <meta property="og:description" content="마이폴학교 신동호연구실 이동엽의 연구와 프로젝트. AI의 글쓰기 피드백과 학습자의 교정, 사람과 AI의 공동 창작을 연구합니다.">
+  <meta property="og:url" content="https://djson0803-cyber.github.io/ko.html">
+  <meta property="og:image" content="https://djson0803-cyber.github.io/assets/img/share-ko.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="이동엽과 주황색, 하늘색 입자로 그린 매듭">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "이동엽", "alternateName": "Dong Yeop Lee", "url": "https://djson0803-cyber.github.io/ko.html", "image": "https://djson0803-cyber.github.io/assets/img/profile.jpg", "sameAs": ["https://orcid.org/0009-0006-1080-0388", "https://scholar.google.com/citations?user=dSqd5kQAAAAJ", "https://github.com/djson0803-cyber"], "knowsAbout": ["Human–AI interaction", "AI feedback", "LLM simulation"], "affiliation": {"@type": "EducationalOrganization", "name": "마이폴학교"}}</script>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/js/hero.js" defer></script>
 </head>
-<body>
-<!-- 첫 화면 시작 · hero.js는 HTML을 읽은 뒤 실행합니다. -->
-<header class="hero" aria-labelledby="hero-name">
-  <div class="hero__scene" aria-hidden="true">
-    <canvas class="hero__canvas"></canvas>
+<body id="top">
+  <a class="skip" href="#content">본문으로 이동</a>
+  <!-- 한·영 공통 상단 메뉴 -->
+  <div class="mast">
+    <div class="bar inner">
+      <a class="brand" href="#top" aria-label="맨 위로"><img src="assets/img/knot.svg" width="50" height="50" alt=""><span>이동엽</span></a>
+      <nav class="major" aria-label="주요 메뉴">
+        <a href="#about">소개</a>
+        <a href="#featured">대표 연구</a>
+        <a href="#publications">논문·발표</a>
+        <a href="#research">연구 주제</a>
+        <a href="#projects">프로젝트</a>
+        <a href="#news">소식</a>
+        <a href="#contact">연락처</a>
+      </nav>
+      <nav class="languages" aria-label="언어 선택">
+        <a lang="en" hreflang="en" href="index.html" aria-label="English">EN</a>
+        <span aria-hidden="true">/</span>
+        <a lang="ko" hreflang="ko" href="ko.html" aria-label="한국어" aria-current="page">KO</a>
+      </nav>
+      <button type="button" class="toggle" data-open="sections" aria-haspopup="dialog" aria-label="전체 메뉴"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M2 7h20M2 16h20"/></svg></button>
+    </div>
   </div>
-
-  <div class="hero__top">
-    <svg class="hero__mark" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2">
-      <ellipse cx="24" cy="24" rx="9.5" ry="21"/>
-      <ellipse cx="24" cy="24" rx="9.5" ry="21" transform="rotate(60 24 24)"/>
-      <ellipse cx="24" cy="24" rx="9.5" ry="21" transform="rotate(120 24 24)"/>
-    </svg>
-    <nav class="hero__nav" aria-label="주요 메뉴">
+  <dialog id="sections" aria-labelledby="menu-heading">
+    <div class="dialog-heading"><strong id="menu-heading">전체 메뉴</strong><button class="round close" type="button" aria-label="닫기" data-close><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></svg></button></div>
+    <nav aria-label="모든 섹션">
       <a href="#about">소개</a>
-      <a href="#research">연구</a>
-      <a href="#publications">논문·발표</a>
-      <a href="#projects">프로젝트</a>
+        <a href="#featured">대표 연구</a>
+        <a href="#publications">논문·발표</a>
+        <a href="#research">연구 주제</a>
+        <a href="#projects">프로젝트</a>
+        <a href="#honors">수상·활동</a>
+        <a href="#news">소식</a>
+        <a href="#contact">연락처</a>
     </nav>
-    <nav class="hero__languages" aria-label="언어 선택">
-      <a href="index.html" lang="en" hreflang="en" aria-label="English">EN</a>
-      <span aria-hidden="true">/</span>
-      <a href="ko.html" lang="ko" hreflang="ko" aria-label="한국어" aria-current="page">KO</a>
-    </nav>
-  </div>
-
-  <div class="hero__copy">
-    <p class="hero__field" lang="en">Computer Science <span>·</span> Human–AI Interaction</p>
-    <h1 id="hero-name">이동엽</h1>
-    <p class="hero__questions">AI는 학습자에게 어디까지 알려 줘야 할까?<br>
-      사람과 AI는 어떻게 함께 창작할까?</p>
-    <div class="hero__actions">
-      <a class="hero__button hero__button--primary" href="#research">
-        연구 보기
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>
+  </dialog>
+  <!-- 첫 화면 -->
+  <header class="hero scene" aria-labelledby="hero-name">
+    <div class="stage" aria-hidden="true"><canvas></canvas></div>
+    <div class="opening inner">
+      <div class="hero-copy">
+        <p class="field" lang="en">Computer Science <span>·</span> Human–AI Interaction</p>
+        <h1 id="hero-name">이동엽</h1>
+        <p class="questions">AI는 학습자에게 어디까지 알려 줘야 할까?<br>
+          사람과 AI는 어떻게 함께 창작할까?</p>
+        <div class="actions">
+          <a class="pill primary" href="#featured">연구 보기 <svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+          <a class="pill cv" href="assets/cv/CV_DongYeopLee_ko.pdf" data-pdf target="_blank" rel="noopener" aria-label="이력서 PDF 미리보기">CV <span>PDF</span> <svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-end inner">
+      <button class="motion" type="button" data-pause="애니메이션 일시 정지" data-play="애니메이션 재생" hidden>
+          <svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor">
+            <circle cx="24" cy="24" r="21" opacity=".34"/>
+            <circle class="progress" cx="24" cy="24" r="21" pathLength="100" stroke-dasharray="100" transform="rotate(-90 24 24)"/>
+            <path class="pause" d="M21 18v12m6-12v12" stroke-width="2.5"/>
+            <path class="play" d="M20 17 31 24 20 31Z" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
+      <a href="#about" class="scroll" aria-label="소개로 스크롤">
+        <svg aria-hidden="true" viewBox="0 0 26 42" width="24" height="39" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round">
+          <rect x="4" y="1" width="18" height="28" rx="9"/><path class="wheel" d="M13 8v5"/><path d="M8 35l5 5 5-5"/>
+        </svg>
       </a>
-      <a class="hero__button" href="https://djson0803-cyber.github.io/assets/cv/CV_DongYeopLee_ko.pdf" target="_blank" rel="noopener" aria-label="새 탭에서 이력서 PDF 열기">
-        CV <span>PDF</span>
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
-      </a>
+      <div class="legend" hidden><span>사람</span><span>AI</span></div>
     </div>
-  </div>
+  </header>
 
-  <div class="hero__bottom">
-    <button class="hero__motion" type="button" hidden
-            data-pause="애니메이션 일시 정지" data-play="애니메이션 재생">
-      <svg viewBox="0 0 44 44" aria-hidden="true">
-        <circle cx="22" cy="22" r="20" fill="none" stroke="currentColor" opacity=".3"/>
-        <path class="hero__pause" d="M18 16h2.5v12H18zM23.5 16H26v12h-2.5z"/>
-        <path class="hero__play" d="M18 15.5 29 22l-11 6.5z"/>
-      </svg>
-    </button>
-    <a class="hero__scroll" href="#about" aria-label="소개로 스크롤">
-      <svg aria-hidden="true" viewBox="0 0 28 42" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-        <rect x="5" y="1" width="18" height="28" rx="9"/>
-        <path d="M14 8v6m-5 21 5 5 5-5"/>
-      </svg>
-    </a>
-    <div class="hero__legend" hidden>
-      <span>사람</span><span>AI</span>
-    </div>
-  </div>
-</header>
-<script defer src="assets/js/hero.js"></script>
-<!-- 첫 화면 끝 -->
-<div class="bar" id="about"><div class="in"><span>이동엽</span><span><a href="index.html">English</a><a class="on" href="ko.html">한국어</a></span></div></div>
-<div class="wrap">
-  <aside>
-    <img class="photo" src="https://djson0803-cyber.github.io/assets/img/profile.jpg" alt="이동엽">
-    <div class="info">
-      <div class="nm">이동엽</div>
-      <div>고등학생, 2027년 졸업 예정</div>
-      <div>컴퓨터공학·HCI</div>
-      <div>마이폴학교 신동호연구실</div>
-      <div>대한민국 김포</div>
-      <div><a href="mailto:djson0803@gmail.com">djson0803@gmail.com</a></div>
-    </div>
-    <div class="icons">
-      <a href="mailto:djson0803@gmail.com" title="Email"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3z" fill="none" stroke="#fff" stroke-width="2"/><path d="M3 7l9 6 9-6" fill="none" stroke="#fff" stroke-width="2"/></svg></a>
-      <a href="https://scholar.google.com/citations?user=dSqd5kQAAAAJ" title="Google Scholar"><svg viewBox="0 0 24 24"><path d="M12 3L1 10l11 7 9-5.7V17h2v-7z" fill="#fff"/><path d="M6 13.5V17c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5l-6 3.8z" fill="#fff"/></svg></a>
-      <a href="https://orcid.org/0009-0006-1080-0388" title="ORCID"><svg viewBox="0 0 24 24"><text x="12" y="16.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="13" fill="#fff">iD</text></svg></a>
-      <a href="https://github.com/djson0803-cyber" title="GitHub"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7c-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></a>
-      <a href="https://djson0803-cyber.github.io/assets/cv/CV_DongYeopLee_ko.pdf" title="CV"><svg viewBox="0 0 24 24"><text x="12" y="16" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="10" fill="#fff">CV</text></svg></a>
-    </div>
-    <nav class="side">
-      <a href="#news">소식</a>
-      <a href="#publications">논문·발표</a>
-      <a href="#research">연구</a>
-      <a href="#projects">프로젝트</a>
-      <a href="#honors">수상·활동</a>
-    </nav>
-  </aside>
-  <main>
-    <h2 class="profile-heading">이동엽 <span class="en">Dong Yeop Lee</span></h2>
-    <!-- 소개: 엽이 자기 말로 다시 쓸 초안 -->
-    <p><b class="school">마이폴학교</b> 고등학생으로, 신동호연구실에서 컴퓨터공학과 HCI를 연구하고 있습니다. 생성형 AI 피드백이 학습자에게 얼마나 구체적이어야 하는지, 사람과 AI가 함께 작업할 때 창의성이 어떻게 나타나는지에 관심이 있습니다. 최근에는 LLM을 학습자 대신 활용한 시뮬레이션 연구에서, 오류 위치만 알려 주어도 교정 성공률이 크게 오른다는 결과를 얻었습니다.</p>
-      <p class="interests"><b>관심 분야:</b> 인간-AI 상호작용(HCI), AI 피드백, LLM 시뮬레이션</p>
-
-    <section id="news"><h2>소식</h2>
-    <ul class="news">
-      <li><span class="d">2026.12</span>한국감귤아열대과수학회 국제심포지엄 구두 발표 (제주)</li>
-      <li><span class="d">2026.11</span><a href="https://conference.hcikorea.org">HCI KOREA 2027</a> 포스터 논문 투고</li>
-      <li><span class="d">2026.06</span>경영정보관련 학회 춘계통합학술대회 구두 발표 (경주)</li>
-    </ul></section>
-
-    <section id="publications"><h2>논문·발표</h2>
-    <div class="pub">
-      <div class="t">생성형 AI 피드백의 처방성 수준에 따른 영어 학습자 문장 교정 성과 비교: LLM 수정자를 활용한 W&amp;I+LOCNESS 기반 시뮬레이션 연구</div>
-      <div class="a"><b>이동엽</b>, 신동호</div>
-      <div class="v">HCI KOREA 2027, 포스터 (심사 중)</div>
-      
-    </div>
-    <div class="pub">
-      <div class="t">제주 시설과수 재배 지원사업의 디지털 기술 지원과 인공지능 반영에 관한 비교연구</div>
-      <div class="a"><b>이동엽</b>, 유지인</div>
-      <div class="v">한국감귤아열대과수학회 국제심포지엄, 제주, 2026, 구두</div>
-      
-    </div>
-    <div class="pub">
-      <div class="t">AI–인간 협업에서 창의성의 발현 과정: Amabile 이론과 4P 모델 시스템 모델 기반의 질적 사례 연구</div>
-      <div class="a"><b>이동엽</b>, 신동호</div>
-      <div class="v">경영정보관련 학회 춘계통합학술대회, 경주, 2026, 구두. 논문집 pp. 339–365</div>
-      
-    </div>
+  <main class="inner" id="content">
+    <!-- 소개 -->
+    <section id="about" aria-labelledby="about-title" class="block">
+      <span class="eyebrow" lang="en"><span>01</span>About me</span>
+      <div class="bio rise">
+        <figure class="portrait">
+          <div class="portrait-art">
+            <svg class="orbit" aria-hidden="true" viewBox="0 0 400 500" fill="none">
+              <ellipse cx="200" cy="247" rx="268" ry="105" transform="rotate(-36 200 247)" stroke="#74cfff" stroke-dasharray="1 5" stroke-width="2"/>
+              <ellipse cx="200" cy="247" rx="270" ry="124" transform="rotate(-36 200 247)" stroke="#ffa876" stroke-dasharray="1 9" stroke-width="2"/>
+              <circle cx="414" cy="81" r="4" fill="#ffa876"/><circle cx="-25" cy="382" r="4" fill="#74cfff"/>
+            </svg>
+            <img src="assets/img/profile.jpg" width="400" height="500" alt="이동엽" loading="lazy">
+          </div>
+          <figcaption><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0zM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg> 대한민국 김포</figcaption>
+        </figure>
+        <div>
+          <h2 id="about-title">이동엽 <span lang="en">Dong Yeop Lee</span></h2>
+          <p class="lab">마이폴학교 신동호연구실 &nbsp; · &nbsp; 2027년 졸업 예정</p>
+          <p>영어 문장에서 틀린 곳만 짚어 줘도 학습자는 스스로 고칠 수 있을까요? 저는 컴퓨터공학과 인간–컴퓨터 상호작용을 공부하며, AI가 언제 힌트를 주고 언제 한 걸음 물러서야 하는지 연구합니다.</p>
+          <p>이미지를 만들고, 책을 쓰고, 음악을 만드는 과정에서 사람과 AI가 서로의 아이디어를 어떻게 바꾸는지도 살펴봅니다.</p>
+          <div class="links"><a class="text-link" href="mailto:djson0803@gmail.com">Email <svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="text-link" href="https://scholar.google.com/citations?user=dSqd5kQAAAAJ" target="_blank" rel="noopener">Scholar <svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="text-link" href="https://orcid.org/0009-0006-1080-0388" target="_blank" rel="noopener">ORCID <svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="text-link" href="https://github.com/djson0803-cyber" target="_blank" rel="noopener">GitHub <svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+        </div>
+      </div>
     </section>
 
-    <section id="research"><h2>연구</h2>
-    <div class="item"><span class="t">생성형 AI 피드백의 처방성과 교정 성과</span><span class="w">2026 – 현재</span><p>LLM 3종이 영어 학습자 문장 100개를 5단계 피드백에 따라 수정한 응답 4,500건 분석. 오류 위치 제시만으로 엄격 성공률 15.0~23.0%p 상승.</p></div>
-    <div class="item"><span class="t">AI 글쓰기 피드백의 과잉 칭찬 감사</span><span class="w">2026.11 – 현재</span><p>AI가 학생 글에 주는 피드백이 실제 글 수준보다 칭찬에 치우치는지 여러 모델을 대상으로 측정 중.</p></div>
-    <div class="item"><span class="t">AI–인간 협업 창의성 질적 사례 연구</span><span class="w">2025</span><p>이미지 디자인, 도서 공동 저술, 음악 제작 3개 사례를 Amabile 이론, 4P 모델, 시스템 모델로 분석.</p></div>
+    <!-- 대표 연구 -->
+    <section class="block" id="featured" aria-labelledby="feature-title">
+      <span class="eyebrow" lang="en"><span>02</span>Featured research</span>
+      <div class="feature rise">
+        <div class="findings">
+          <h2 id="feature-title">AI는 어디까지<br>알려 줘야 할까?</h2>
+          <p>영어 학습자가 쓴 문장 100개를 세 가지 대규모 언어 모델이 수정했습니다. 피드백의 구체성을 다섯 단계로 나누고, 각 모델이 오류를 정확하게 고쳤는지 비교했습니다.</p>
+          <dl class="stats">
+            <div><dt>4,500</dt><dd>수정 응답</dd></div>
+            <div><dt>3</dt><dd>언어 모델</dd></div>
+            <div><dt>5</dt><dd>피드백 단계</dd></div>
+          </dl>
+          <details class="result">
+            <summary>교정 성공률 상승 폭 <b>+15.0–23.0%p</b> <svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></summary>
+            <div class="plot">
+              <p>오류의 위치만 알려 줬을 때, 엄격한 채점 기준을 통과한 응답의 비율이 15.0~23.0%포인트 높아졌습니다.</p>
+              <div class="range" role="img" aria-label="0에서 25%포인트 눈금 위에 최솟값 15.0, 최댓값 23.0을 표시한 범위 그래프">
+                <div class="interval"><span>+15.0</span><span>+23.0</span></div>
+                <div class="ticks"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span><span>25</span></div>
+              </div>
+              <p class="note">선은 세 모델에서 나타난 상승 폭의 범위입니다. 학습자를 대신해 모델이 문장을 고친 시뮬레이션 결과입니다.</p>
+              <a class="text-link" href="#feedback-paper">관련 연구 보기 <svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+            </div>
+          </details>
+        </div>
+        <!-- 체험 문장은 실제 실험 자료와 구분합니다. -->
+        <div class="exercise" id="try-feedback">
+          <div class="demo-top"><h3>피드백 체험</h3>
+            <div class="pager">
+              <button type="button" class="round" data-step="-1" aria-label="이전 예문"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M21 12H4m7-7-7 7 7 7"/></svg></button>
+              <span class="count">01 / 03</span>
+              <button type="button" class="round" data-step="1" aria-label="다음 예문"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+            </div>
+          </div>
+          <p class="sentence" lang="en">She <mark>go</mark> to school every morning.</p>
+          <div class="choices" role="group" aria-label="피드백 방식">
+            <button type="button" aria-pressed="true">위치 표시</button>
+            <button type="button" aria-pressed="false">힌트 제공</button>
+            <button type="button" aria-pressed="false">정답 제시</button>
+          </div>
+          <div class="reply"><span>AI</span><p id="reply" aria-live="polite" aria-atomic="true">‘go’가 있는 자리를 다시 살펴보세요.</p></div>
+          <p class="note">피드백의 차이를 보여 주기 위해 따로 만든 예문입니다.</p>
+        </div>
+      </div>
     </section>
 
-    <section id="projects"><h2>프로젝트</h2>
-    <div class="item"><span class="t">ONESETGO</span><span class="w">2026.04 – 현재, 1인 기획·개발</span><p>교사가 코딩 수업 자료를 ZIP으로 올리면 브라우저에서 Python 코드를 실행(Pyodide)해, 수업 전에 코드·데이터·활동지 오류를 찾아 주는 웹 서비스. JA COY 2026 참가.</p></div>
+    <!-- 논문·발표 -->
+    <section class="block" id="publications" aria-labelledby="papers-title">
+      <div class="section-top">
+        <h2 id="papers-title"><span class="chapter-no">03</span> 논문·발표</h2>
+        <a class="text-link" href="https://scholar.google.com/citations?user=dSqd5kQAAAAJ" target="_blank" rel="noopener">Google Scholar <svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+      <div class="papers rise">
+        <!-- 논문을 추가할 때는 article 한 묶음을 복사하고 그 안의 id와 참조를 함께 바꿉니다. -->
+        <article class="paper" id="feedback-paper" aria-labelledby="feedback-paper-title" data-bibtype="unpublished">
+          <div class="pub-meta"><span>2027</span><span>포스터 · 심사 중</span></div>
+          <div class="paper-body">
+            <h3 id="feedback-paper-title">생성형 AI 피드백의 처방성 수준에 따른 영어 학습자 문장 교정 성과 비교: LLM 수정자를 활용한 W&amp;I+LOCNESS 기반 시뮬레이션 연구</h3>
+            <p class="authors"><strong>이동엽</strong>, 신동호</p>
+            <p class="venue">HCI KOREA 2027 · 포스터 심사 중</p>
+            <div class="paper-actions">
+              <button type="button" class="text-link expand-paper" aria-expanded="false" aria-controls="feedback-paper-summary">연구 요약 <svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button>
+              <button type="button" class="text-link cite" aria-haspopup="dialog">인용 정보 <svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M3 13V9h7v6l-4 5m-3-7v2h7m4-2V9h7v6l-4 5m-3-7v2h7"/></svg></button>
+              <a class="text-link" href="#try-feedback">피드백 체험하기 <svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a> <a class="text-link" href="https://conference.hcikorea.org" target="_blank" rel="noopener">학회 홈페이지 <svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            </div>
+            <p id="feedback-paper-summary" class="summary" hidden>AI가 틀린 위치를 짚어 주거나 수정 방법까지 제시할 때, 영어 문장의 교정 결과가 어떻게 달라지는지 비교했습니다. W&amp;I+LOCNESS에서 학습자 문장을 가져와 언어 모델이 수정하도록 했습니다.</p>
+          </div>
+        </article>
+        <article class="paper" id="jeju-paper" aria-labelledby="jeju-paper-title" data-bibtype="misc">
+          <div class="pub-meta"><span>2026</span><span>구두 발표</span></div>
+          <div class="paper-body">
+            <h3 id="jeju-paper-title">제주 시설과수 재배 지원사업의 디지털 기술 지원과 인공지능 반영에 관한 비교연구</h3>
+            <p class="authors"><strong>이동엽</strong>, 유지인</p>
+            <p class="venue">한국감귤아열대과수학회 국제심포지엄 · 제주, 2026년 12월, 구두 발표</p>
+            <div class="paper-actions">
+              <button type="button" class="text-link expand-paper" aria-expanded="false" aria-controls="jeju-paper-summary">연구 요약 <svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button>
+              <button type="button" class="text-link cite" aria-haspopup="dialog">인용 정보 <svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M3 13V9h7v6l-4 5m-3-7v2h7m4-2V9h7v6l-4 5m-3-7v2h7"/></svg></button>
+              <a class="text-link" href="mailto:djson0803@gmail.com?subject=Jeju%202026%20presentation">발표 자료 문의 <svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2 6l10 8L22 6"/></svg></a>
+            </div>
+            <p id="jeju-paper-summary" class="summary" hidden>제주 시설과수 농가를 지원하는 사업에서 어떤 디지털 기술을 지원하는지, 인공지능은 사업에 어떻게 반영되는지 비교했습니다.</p>
+          </div>
+        </article>
+        <article class="paper" id="creativity-paper" aria-labelledby="creativity-paper-title" data-bibtype="inproceedings" data-pages="339--365">
+          <div class="pub-meta"><span>2026</span><span>구두 발표</span></div>
+          <div class="paper-body">
+            <h3 id="creativity-paper-title">AI–인간 협업에서 창의성의 발현 과정: Amabile 이론과 4P 모델 시스템 모델 기반의 질적 사례 연구</h3>
+            <p class="authors"><strong>이동엽</strong>, 신동호</p>
+            <p class="venue">경영정보관련 학회 춘계통합학술대회 · 경주, 2026년 6월, 구두 발표, 339–365쪽</p>
+            <div class="paper-actions">
+              <button type="button" class="text-link expand-paper" aria-expanded="false" aria-controls="creativity-paper-summary">연구 요약 <svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button>
+              <button type="button" class="text-link cite" aria-haspopup="dialog">인용 정보 <svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M3 13V9h7v6l-4 5m-3-7v2h7m4-2V9h7v6l-4 5m-3-7v2h7"/></svg></button>
+              <a class="text-link source" href="https://www.earticle.net/Article/A487407" target="_blank" rel="noopener">eArticle <svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="text-link" href="https://mypaul.org/ko/notice/1710" target="_blank" rel="noopener">학교 공지 <svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="text-link" href="https://www.riss.kr/link?id=A110416811" target="_blank" rel="noopener">RISS <svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            </div>
+            <p id="creativity-paper-summary" class="summary" hidden>이미지 디자인, 도서 공동 저술, 음악 제작에서 사람이 AI의 제안을 선택하고 발전시키는 과정을 비교했습니다. 각 사례를 Amabile의 창의성 이론과 4P 모델, 시스템 모델로 분석했습니다.</p>
+          </div>
+        </article>
+      </div>
     </section>
 
-    <section id="honors"><h2>수상·활동</h2>
-    <ul class="plain">
-      <li>괴산군수상 <span class="w">2026.11</span></li>
-      <li>마이폴 앰버서더 표창장 (1기) <span class="w">2026.11</span></li>
-      <li>청소년창업경진대회 충북 예선 4위 <span class="w">2026</span></li>
-      <li>학생회장, 마이폴학교 <span class="w">2026 2학기</span></li>
-      <li>네트워크관리사 2급 <span class="w">2025</span></li>
-    </ul></section>
+    <!-- 연구 주제 -->
+    <section class="block" id="research" aria-labelledby="research-title">
+      <h2 id="research-title"><span class="chapter-no">04</span> 연구 주제</h2>
+      <div class="studies rise">
+        <article>
+          <svg class="lines" data-shape="focus" viewBox="0 0 340 170" aria-hidden="true"></svg>
+          <div class="time">2026 – 현재</div>
+          <h3>피드백의 구체성과 문장 교정</h3>
+          <p>어떤 정보가 실제 수정으로 이어질까요? 언어 모델이 피드백을 받고 고친 문장을 분석해, 오류를 찾는 일과 수정 방법을 결정하는 일을 구분합니다.</p>
+          <a class="text-link" href="#featured">대표 연구 보기 <svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+        </article>
+        <article>
+          <svg class="lines" data-shape="audit" viewBox="0 0 340 170" aria-hidden="true"></svg>
+          <div class="time">2026.11 – 현재</div>
+          <h3>AI 글쓰기 피드백의 과잉 칭찬</h3>
+          <p>학생의 글을 읽은 AI가 실제보다 후한 평가를 할까요? 여러 모델이 남긴 피드백을 분류하고, 글의 수준에 비해 칭찬이 얼마나 많은지 측정하고 있습니다.</p>
+          <a class="text-link" href="mailto:djson0803@gmail.com?subject=AI%20writing%20feedback">연구 문의 <svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2 6l10 8L22 6"/></svg></a>
+        </article>
+        <article>
+          <svg class="lines" data-shape="collaboration" viewBox="0 0 340 170" aria-hidden="true"></svg>
+          <div class="time">2025</div>
+          <h3>사람과 AI의 공동 창작</h3>
+          <p>AI가 내놓은 초안에서 어떤 아이디어가 살아남을까요? 이미지 디자인과 책 쓰기, 음악 제작 사례에서 사람이 제안을 선택하고 바꾸는 과정을 따라갔습니다.</p>
+          <a class="text-link" href="#creativity-paper">관련 논문 보기 <svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+        </article>
+      </div>
+    </section>
 
+    <!-- 프로젝트 -->
+    <section class="block" id="projects" aria-labelledby="project-title">
+      <span class="eyebrow" lang="en"><span>05</span>Projects</span>
+      <div class="project rise">
+        <div class="project-copy">
+          <h2 lang="en" id="project-title">ONESETGO</h2>
+          <p class="lab">2026.04 – 현재 &nbsp; · &nbsp; 1인 기획·개발</p>
+          <h3>코딩 수업을 미리 실행해 보는 도구</h3>
+          <p>교사가 수업 자료를 ZIP 파일로 올리면 브라우저에서 파이썬 코드를 실행해 봅니다. 학생에게 자료를 건네기 전에 코드와 데이터, 활동지의 문제를 확인할 수 있습니다.</p>
+          <p class="project-note">수업 자료 업로드부터 교사의 실행 확인, 학생용 링크를 통한 실습까지 이어지는 흐름을 설계하고 개발했습니다.</p>
+          <div class="stack">Python <i></i> Pyodide <i></i> JA COY 2026</div>
+          <!-- 공개 서비스 주소가 생기면 이곳에 링크를 추가합니다. -->
+        </div>
+        <div class="gallery" role="group" aria-label="ONESETGO 실제 시연 화면">
+          <div class="screen">
+            <button class="screen-open" aria-haspopup="dialog" type="button" aria-label="시연 화면 확대">
+              <img src="assets/img/lesson.png" alt="교사가 ZIP 파일을 선택하는 화면" width="1920" height="1080" loading="lazy">
+              <img src="assets/img/run.png" alt="교사가 파이썬을 실행하는 화면" width="1920" height="1080" loading="lazy" hidden>
+              <img src="assets/img/result.png" alt="학생이 확인한 실행 결과" width="1920" height="1080" loading="lazy" hidden>
+            </button>
+            <button class="zoom round" aria-label="전체 시연 자료 보기" type="button"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/></svg></button>
+          </div>
+          <div class="caption">
+            <div class="slide-text" aria-live="polite">
+              <p>수업 자료 업로드</p>
+              <p hidden>브라우저에서 파이썬 실행</p>
+              <p hidden>학생 화면에서 결과 확인</p>
+            </div>
+            <div class="pager">
+              <button class="round" data-step="-1" type="button" aria-label="이전 화면"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M21 12H4m7-7-7 7 7 7"/></svg></button>
+              <span class="count">01 / 03</span>
+              <button class="round" data-step="1" type="button" aria-label="다음 화면"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+            </div>
+          </div>
+          <p class="note">2026년 10월 시연 화면 · 연습용 데이터 사용</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 수상 및 소식은 최근 항목이 위로 오도록 추가합니다. -->
+    <div class="records block">
+      <section id="honors" aria-labelledby="honors-title">
+        <h2 id="honors-title"><span class="chapter-no">06</span> 수상·활동</h2>
+        <ul class="timeline rise">
+          <li><time datetime="2026-11">2026.11</time><span>괴산군수상</span></li>
+          <li><time datetime="2026-11">2026.11</time><span>마이폴 앰버서더 1기 표창장</span></li>
+          <li><time datetime="2026">2026</time><span>청소년창업경진대회 충북 예선 4위</span></li>
+          <li><span class="date">2026. 2학기</span><span>마이폴학교 학생회장</span></li>
+          <li><time datetime="2025">2025</time><span>네트워크관리사 2급</span></li>
+        </ul>
+      </section>
+      <section id="news" aria-labelledby="news-title">
+        <h2 id="news-title"><span class="chapter-no">07</span> 소식</h2>
+        <ul class="news rise">
+          <li><time datetime="2026-12">2026.12</time>
+            <a href="#jeju-paper">제주에서 열린 한국감귤아열대과수학회 국제심포지엄에서 시설과수 지원사업 연구를 구두 발표했습니다. <svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></li>
+          <li><time datetime="2026-11">2026.11</time>
+            <a href="#feedback-paper">HCI KOREA 2027에 AI 피드백과 문장 교정에 관한 포스터 논문을 투고했습니다. <svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></li>
+          <li><time datetime="2026-06">2026.06</time>
+            <a href="https://mypaul.org/ko/notice/1710" target="_blank" rel="noopener">경주에서 열린 경영정보관련 학회 춘계통합학술대회에서 AI와 인간의 공동 창작 연구를 구두 발표했습니다. <svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+        </ul>
+      </section>
+    </div>
   </main>
-</div>
-<footer class="foot"><div class="in">최종 수정: 2026.12.08</div></footer>
+
+  <!-- 연락처 -->
+  <footer class="closing scene" id="contact" aria-labelledby="contact-title">
+    <div class="stage" aria-hidden="true"><canvas></canvas></div>
+    <div class="inner invitation">
+      <span class="eyebrow" lang="en"><span>08</span>Contact</span>
+      <h2 id="contact-title">함께 생각해 봐요.</h2>
+      <div class="email-row">
+        <a class="email" href="mailto:djson0803@gmail.com">djson0803@gmail.com <svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <button class="round copy-email" type="button" title="이메일 복사" aria-label="이메일 복사"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM5 15H3V3h12v2"/></svg></button>
+      </div>
+      <div class="links"><a class="text-link" href="https://scholar.google.com/citations?user=dSqd5kQAAAAJ" target="_blank" rel="noopener">Scholar <svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="text-link" href="https://orcid.org/0009-0006-1080-0388" target="_blank" rel="noopener">ORCID <svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="text-link" href="https://github.com/djson0803-cyber" target="_blank" rel="noopener">GitHub <svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="text-link" href="assets/cv/CV_DongYeopLee_ko.pdf" data-pdf target="_blank" rel="noopener" aria-label="이력서 PDF 미리보기">CV <svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 13h6m-6 4h5"/></svg></a></div>
+    </div>
+    <div class="inner bottom"><button class="motion" type="button" data-pause="애니메이션 일시 정지" data-play="애니메이션 재생" hidden>
+          <svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor">
+            <circle cx="24" cy="24" r="21" opacity=".34"/>
+            <circle class="progress" cx="24" cy="24" r="21" pathLength="100" stroke-dasharray="100" transform="rotate(-90 24 24)"/>
+            <path class="pause" d="M21 18v12m6-12v12" stroke-width="2.5"/>
+            <path class="play" d="M20 17 31 24 20 31Z" fill="currentColor" stroke="none"/>
+          </svg>
+        </button><span>© 2026 Dong Yeop Lee</span><a href="#top" class="text-link">맨 위로 <svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></div>
+  </footer>
+
+  <!-- 미리보기와 복사 도구 -->
+  <dialog id="citation" aria-labelledby="cite-title">
+    <div class="dialog-heading"><strong id="cite-title">인용 정보</strong><button class="round close" type="button" aria-label="닫기" data-close><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></svg></button></div>
+    <div class="cite-content">
+      <div class="format" role="group" aria-label="인용 형식">
+        <button type="button" aria-pressed="true">일반 텍스트</button>
+        <button type="button" aria-pressed="false">BibTeX</button>
+      </div>
+      <textarea readonly rows="9" spellcheck="false" aria-label="인용할 내용"></textarea>
+      <button class="pill primary copy-cite" type="button"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM5 15H3V3h12v2"/></svg> 인용 정보 복사</button>
+      <span role="status"></span>
+    </div>
+  </dialog>
+  <dialog id="pdf" aria-labelledby="pdf-title">
+    <div class="dialog-heading"><strong id="pdf-title">이력서 PDF 미리보기</strong><button class="round close" type="button" aria-label="닫기" data-close><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></svg></button></div>
+    <div class="document"></div>
+    <div class="pdf-links">
+      <a class="text-link original" href="assets/cv/CV_DongYeopLee_ko.pdf" target="_blank" rel="noopener">새 탭에서 열기 <svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <a class="text-link download" href="assets/cv/CV_DongYeopLee_ko.pdf" download>PDF 다운로드 <svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+    </div>
+  </dialog>
+  <dialog id="viewer" aria-label="시연 화면">
+    <div class="dialog-heading">
+      <strong>ONESETGO</strong>
+      <button type="button" class="magnify text-link" aria-controls="slide-port" aria-pressed="false">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6"/><path class="plus-sign" d="M10 7v6"/></svg>
+        <span>확대</span>
+      </button>
+      <button class="round close" type="button" aria-label="닫기" data-close><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></svg></button>
+    </div>
+    <div id="slide-port" tabindex="0" role="region" aria-label="시연 자료. 확대 후 위아래, 좌우로 이동할 수 있습니다.">
+      <img width="1920" height="1080" alt="">
+    </div>
+    <div class="pager">
+      <button class="round" data-step="-1" type="button" aria-label="이전 화면"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M21 12H4m7-7-7 7 7 7"/></svg></button>
+      <span class="count">01 / 03</span>
+      <button class="round" data-step="1" type="button" aria-label="다음 화면"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+    </div>
+  </dialog>
+  <div class="toast" role="status"></div>
 </body>
 </html>
