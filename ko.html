@@ -9,10 +9,74 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<div class="bar"><div class="in"><span>이동엽</span><span><a href="index.html">English</a><a class="on" href="ko.html">한국어</a></span></div></div>
+<!-- 첫 화면 시작 · hero.js는 HTML을 읽은 뒤 실행합니다. -->
+<header class="hero" aria-labelledby="hero-name">
+  <div class="hero__scene" aria-hidden="true">
+    <canvas class="hero__canvas"></canvas>
+  </div>
+
+  <div class="hero__top">
+    <svg class="hero__mark" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2">
+      <ellipse cx="24" cy="24" rx="9.5" ry="21"/>
+      <ellipse cx="24" cy="24" rx="9.5" ry="21" transform="rotate(60 24 24)"/>
+      <ellipse cx="24" cy="24" rx="9.5" ry="21" transform="rotate(120 24 24)"/>
+    </svg>
+    <nav class="hero__nav" aria-label="주요 메뉴">
+      <a href="#about">소개</a>
+      <a href="#research">연구</a>
+      <a href="#publications">논문·발표</a>
+      <a href="#projects">프로젝트</a>
+    </nav>
+    <nav class="hero__languages" aria-label="언어 선택">
+      <a href="index.html" lang="en" hreflang="en" aria-label="English">EN</a>
+      <span aria-hidden="true">/</span>
+      <a href="ko.html" lang="ko" hreflang="ko" aria-label="한국어" aria-current="page">KO</a>
+    </nav>
+  </div>
+
+  <div class="hero__copy">
+    <p class="hero__field" lang="en">Computer Science <span>·</span> Human–AI Interaction</p>
+    <h1 id="hero-name">이동엽</h1>
+    <p class="hero__questions">AI는 학습자에게 어디까지 알려 줘야 할까?<br>
+      사람과 AI는 어떻게 함께 창작할까?</p>
+    <div class="hero__actions">
+      <a class="hero__button hero__button--primary" href="#research">
+        연구 보기
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>
+      </a>
+      <a class="hero__button" href="https://djson0803-cyber.github.io/assets/cv/CV_DongYeopLee_ko.pdf" target="_blank" rel="noopener" aria-label="새 탭에서 이력서 PDF 열기">
+        CV <span>PDF</span>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero__bottom">
+    <button class="hero__motion" type="button" hidden
+            data-pause="애니메이션 일시 정지" data-play="애니메이션 재생">
+      <svg viewBox="0 0 44 44" aria-hidden="true">
+        <circle cx="22" cy="22" r="20" fill="none" stroke="currentColor" opacity=".3"/>
+        <path class="hero__pause" d="M18 16h2.5v12H18zM23.5 16H26v12h-2.5z"/>
+        <path class="hero__play" d="M18 15.5 29 22l-11 6.5z"/>
+      </svg>
+    </button>
+    <a class="hero__scroll" href="#about" aria-label="소개로 스크롤">
+      <svg aria-hidden="true" viewBox="0 0 28 42" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <rect x="5" y="1" width="18" height="28" rx="9"/>
+        <path d="M14 8v6m-5 21 5 5 5-5"/>
+      </svg>
+    </a>
+    <div class="hero__legend" hidden>
+      <span>사람</span><span>AI</span>
+    </div>
+  </div>
+</header>
+<script defer src="assets/js/hero.js"></script>
+<!-- 첫 화면 끝 -->
+<div class="bar" id="about"><div class="in"><span>이동엽</span><span><a href="index.html">English</a><a class="on" href="ko.html">한국어</a></span></div></div>
 <div class="wrap">
   <aside>
-    <img class="photo" src="assets/img/profile.jpg" alt="이동엽">
+    <img class="photo" src="https://djson0803-cyber.github.io/assets/img/profile.jpg" alt="이동엽">
     <div class="info">
       <div class="nm">이동엽</div>
       <div>고등학생, 2027년 졸업 예정</div>
@@ -26,7 +90,7 @@
       <a href="https://scholar.google.com/citations?user=dSqd5kQAAAAJ" title="Google Scholar"><svg viewBox="0 0 24 24"><path d="M12 3L1 10l11 7 9-5.7V17h2v-7z" fill="#fff"/><path d="M6 13.5V17c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5l-6 3.8z" fill="#fff"/></svg></a>
       <a href="https://orcid.org/0009-0006-1080-0388" title="ORCID"><svg viewBox="0 0 24 24"><text x="12" y="16.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="13" fill="#fff">iD</text></svg></a>
       <a href="https://github.com/djson0803-cyber" title="GitHub"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7c-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></a>
-      <a href="assets/cv/CV_DongYeopLee_ko.pdf" title="CV"><svg viewBox="0 0 24 24"><text x="12" y="16" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="10" fill="#fff">CV</text></svg></a>
+      <a href="https://djson0803-cyber.github.io/assets/cv/CV_DongYeopLee_ko.pdf" title="CV"><svg viewBox="0 0 24 24"><text x="12" y="16" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="10" fill="#fff">CV</text></svg></a>
     </div>
     <nav class="side">
       <a href="#news">소식</a>
@@ -37,7 +101,7 @@
     </nav>
   </aside>
   <main>
-    <h1>이동엽 <span class="en">Dong Yeop Lee</span></h1>
+    <h2 class="profile-heading">이동엽 <span class="en">Dong Yeop Lee</span></h2>
     <!-- 소개: 엽이 자기 말로 다시 쓸 초안 -->
     <p><b class="school">마이폴학교</b> 고등학생으로, 신동호연구실에서 컴퓨터공학과 HCI를 연구하고 있습니다. 생성형 AI 피드백이 학습자에게 얼마나 구체적이어야 하는지, 사람과 AI가 함께 작업할 때 창의성이 어떻게 나타나는지에 관심이 있습니다. 최근에는 LLM을 학습자 대신 활용한 시뮬레이션 연구에서, 오류 위치만 알려 주어도 교정 성공률이 크게 오른다는 결과를 얻었습니다.</p>
       <p class="interests"><b>관심 분야:</b> 인간-AI 상호작용(HCI), AI 피드백, LLM 시뮬레이션</p>
