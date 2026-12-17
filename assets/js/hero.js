@@ -20,6 +20,7 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const mobile = matchMedia('(max-width: 760px), (max-width: 960px) and (orientation: portrait), (pointer: coarse) and (max-height: 500px)');
   let paused = false;
+  let software = false, autoChecked = false;
   const players = [];
   function updatePlayback() {
     document.body.classList.toggle('paused', paused);
@@ -85,7 +86,7 @@
                    + 2.13 * (cos(3.0 * t) * axis - sin(3.0 * t) * radial);
       vec3 binormal = normalize(cross(tangent, normal));
       float twist = 4.0 * t - clock;
-      vec2 offset = turn(twist) * vec2(0.105 * side, 0.0)
+      vec2 offset = turn(twist) * vec2(0.112 * side, 0.0)
                   + turn(aLane.y + twist) * vec2(aLane.z, 0.0);
       p += normal * offset.x + binormal * offset.y;
       p.xy = turn(1.23 + 0.26 * sin(clock)) * p.xy;
@@ -106,19 +107,28 @@
       float m = smoothstep(0.11, 0.318, local) * (1.0 - smoothstep(0.626, 0.853, local));
       // 일정 비율의 점을 가는 나선 위에서 서로 반대 방향으로 흘립니다.
       vec3 home = sphere(side, clock);
-      bool bridge = rand < 0.083 && aGrain.x < 10.0;
+      bool bridge = rand < 0.125 && aGrain.x < 10.0;
       if (bridge) {
         float s = fract(aLane.x / TAU + uPhase * 2.0);
         float v = side * (1.0 - 2.0 * s);
         float bend = sin(3.14159 * s);
-        float a = floor(rand * 60.0) * 1.256637 + clock + v * 2.6;
-        vec3 arc = vec3(v * 1.52, -v * 0.96, 0.0);
-        arc.xy += vec2(0.55, 0.83) * (0.44 * sin(a) * bend + aHome.y * 0.019);
+        float a = floor(rand * 64.0) * 0.785398 + clock + v * 3.85;
+        vec3 arc = vec3(v * 1.46, -v * 0.91, 0.0);
+        arc.xy += vec2(0.55, 0.83) * (0.53 * sin(a) * bend + aHome.y * (0.008 + 0.043 * rand));
         arc.z += 0.4 * cos(a) * bend;
         home = mix(home, arc, smoothstep(0.0, 0.22, min(s, 1.0 - s)));
       }
       if (uEnding >= 0.0) m = smoothstep(0.035, 0.87, uEnding - aLane.w);
       m = mix(m, 1.0, smoothstep(0.0, 0.79, uScroll));
+      // 가느다란 궤적도 구에서 출발해 매듭 속으로 들어갑니다.
+      if (rand >= .125 && rand < .185 && aGrain.x < 10.0) {
+        float sector = floor((rand - .125) * 64.);
+        float u = aLane.x + clock * side;
+        vec3 orbit = vec3(1.19*cos(u), .85*sin(u), .65*sin(u));
+        orbit.yz = turn(.36*sector+.25*sin(clock)+.1*side)*orbit.yz;
+        orbit.xy = turn(-.64+.25*sector+.13*sin(clock))*orbit.xy;
+        home = orbit + aHome.xyz*.007 + side*vec3(.97+.05*sin(clock),-.66+.054*sin(clock),0.);
+      }
       vec3 p = mix(home, knot(side, clock), m);
       p.xy = turn(0.82 * uScroll) * p.xy;
       p += aHome.xyz * smoothstep(0.42, 1.0, uScroll) * 1.45;
@@ -151,7 +161,7 @@
       float light = aGrain.y * (0.46 + 0.72 * depth) * shimmer * uLight;
       light *= (1.0 + m * 0.12) * (1.0 - flight * 0.22);
       if (bridge) {
-        gl_PointSize *= mix(1.65, 1.0, m);
+        gl_PointSize *= mix(1.39, 1.0, m);
         light *= mix(1.72, 1.0, m);
       }
       vColor = vec4(tint, light * (1.0 - smoothstep(0.08, 1.0, uScroll)));
@@ -198,8 +208,8 @@
 
       if (kind < 0.016) {
         // 일부 큰 점을 아주 흐리게 겹쳐 가까운 입자 사이에 빛을 채웁니다.
-        size = 90 + random() * 38;
-        light = 0.043;
+        size = 65 + random() * 30;
+        light = 0.068;
         tint = 0.08;
       } else if (kind < 0.105) {
         // 바깥 먼지와 드물게 보이는 큰 불씨
@@ -254,11 +264,11 @@
     const stage = one('.stage', root);
     const canvas = one('canvas', stage);
     const button = one('.motion', root);
-    const legend = one('.legend', root);
+    let verified = false;
     const ring = one('.progress', button);
     let gl = null;
     let ready = false, unavailable = false;
-    let inside = false, dirty = true;
+    let inside = false, dirty = true, preparing = false;
     let width = 0, height = 0, origin = 0, ratio = 0;
     let frame = null, previous = null, elapsed = 0;
     let tiltX = 0, tiltY = 0, push = 0;
@@ -311,8 +321,9 @@
 
 
     function controls() {
-      if (legend) legend.hidden = !ready;
-      button.hidden = !ready || reduced.matches;
+      root.classList.toggle('rendering', ready && verified && !reduced.matches);
+      button.hidden = !ready || (!verified && !paused) || reduced.matches;
+      button.classList.toggle('opt-in', software && paused && !verified);
       button.title = paused ? button.dataset.play : button.dataset.pause;
       button.setAttribute('aria-label', button.title);
       root.classList.toggle('no-gl', unavailable);
@@ -324,13 +335,25 @@
           alpha:false, antialias:false, depth:false, stencil:false, powerPreference:'low-power'
         });
         if (gl) {
-          initGraphics();
+          // 하드웨어 가속이 없는 브라우저는 CPU 사용량을 줄이도록 재생을 선택하게 합니다.
+          // 장치 정보는 저장하거나 전송하지 않습니다.
+          if (!autoChecked) {
+            const info = gl.getExtension('WEBGL_debug_renderer_info');
+            software = !!info && /swiftshader|llvmpipe|software rasterizer|basic render driver|softpipe/i.test(gl.getParameter(info.UNMASKED_RENDERER_WEBGL));
+            autoChecked = true;
+            if (software) {
+              paused = true;
+              document.body.classList.add('paused');
+            }
+          }
+          if (!paused) initGraphics();
           ready = true;
           dirty = true;
         }
       } catch (error) {
         console.warn('3D 장면을 시작하지 못했습니다.', error);
       }
+      verified = false;
       unavailable = !ready;
       controls();
     }
@@ -340,7 +363,7 @@
       const box = canvas.getBoundingClientRect();
       if (box.width <= 0 || box.height <= 0) return;
       const small = mobile.matches;
-      const density = Math.min(window.devicePixelRatio || 1, SETTINGS.maxPixelRatio,
+      const density = Math.min(window.devicePixelRatio || 1, software ? 1 : SETTINGS.maxPixelRatio,
         Math.sqrt(2100000 / (box.width * box.height)));
       const count = Math.floor((closing ? SETTINGS.closingParticles : SETTINGS.particles) / (small ? 2 : 1));
       if (width === box.width && height === box.height && ratio === density && count === particles) return;
@@ -361,7 +384,7 @@
       gl.uniform2f(uniform.Center, origin, 0);
       gl.uniform1f(uniform.Dpr, ratio);
       gl.uniform1f(uniform.Unit, unit);
-      const light = (small ? 1.32 : 1) * Math.min(1, (unit / 84) ** 1.7);
+      const light = (small ? 1.45 : 1.17) * Math.min(1, (unit / 84) ** 1.7);
       gl.uniform1f(uniform.Light, light * (closing ? 1.17 : 1));
       mouse.active = false;
       dirty = true;
@@ -382,8 +405,8 @@
       tiltY += ((active ? mouse.y / height * .36 : 0) - tiltY) * follow;
       push += ((active ? 1 : 0) - push) * follow;
 
-      const phase = reduced.matches ? .5 : (elapsed / (SETTINGS.period * (closing ? 1.9 : 1))) % 1;
-      const ending = reduced.matches ? 1 : Math.min(1, elapsed / SETTINGS.closingTime);
+      const phase = (elapsed / (SETTINGS.period * (closing ? 1.9 : 1))) % 1;
+      const ending = Math.min(1, elapsed / SETTINGS.closingTime);
       gl.uniform1f(uniform.Ending, closing ? ending : -1);
       gl.uniform1f(uniform.Scroll, reduced.matches ? 0 : travel);
       gl.uniform1f(uniform.Phase, phase);
@@ -391,32 +414,62 @@
       gl.uniform3f(uniform.Mouse, mouse.x, mouse.y, push);
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.drawArrays(gl.POINTS, 0, particles);
+      // 첫 프레임에서만 밝은 픽셀이 있는지 확인합니다. 그 전까지는 정지 매듭을 보여 줍니다.
+      if (!verified && travel < .04) {
+        const rows = Math.min(10,canvas.height);
+        const pixels = new Uint8Array(canvas.width * rows * 4);
+        gl.readPixels(0,Math.floor((canvas.height-rows)/2),canvas.width,rows,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
+        for (let i=0;i<pixels.length;i+=4) {
+          if (pixels[i]>40 || pixels[i+2]>40) { verified=true; break; }
+        }
+        if (!verified) {
+          ready=false;
+          unavailable=true;
+        }
+        controls();
+      }
       ring.style.strokeDashoffset = (100 * (1 - phase)).toFixed(2);
       dirty = false;
     }
 
     function animate(now) {
       const dt = previous === null ? 0 : (now - previous) / 1000;
-      if (previous === null || dt >= .015) {
+      if (previous === null || dt >= (software ? .04 : .015)) {
         elapsed += dt;
         previous = now;
         draw(dt);
       }
-      frame = requestAnimationFrame(animate);
+      frame = ready ? requestAnimationFrame(animate) : null;
     }
 
     // 화면 밖, 탭 숨김, 대화창, 수동 정지와 동작 줄이기를 한 곳에서 처리합니다.
     function sync() {
-      const visible = inside && !document.hidden && !one('dialog[open]');
+      const visible = !reduced.matches && inside && !document.hidden && !one('dialog[open]');
       root.classList.toggle('out-of-view', !inside);
-      if (visible && !unavailable && !ready) initialize();
+      // 첫 화면과 글꼴을 먼저 그린 뒤 브라우저에 여유가 있을 때 3D를 준비합니다.
+      if (visible && !unavailable && !ready && !preparing) {
+        preparing = true;
+        const prepare = () => {
+          preparing = false;
+          if (!inside || document.hidden || reduced.matches || unavailable || one('dialog[open]')) return;
+          initialize();
+          sync();
+        };
+        if ('requestIdleCallback' in window) requestIdleCallback(prepare, {timeout:1200});
+        else setTimeout(prepare, 32);
+      }
       controls();
+      if (ready && !particles && paused) return;
       if (visible && ready) {
+        if (!particles && !uniform.Size) {
+          try { initGraphics(); }
+          catch { ready=false; unavailable=true; controls(); return; }
+        }
         measure();
         scrollPosition();
       }
       const show = visible && ready && width && height;
-      if (show && !paused && !reduced.matches) {
+      if (show && !paused) {
         if (frame === null) frame = requestAnimationFrame(animate);
       } else {
         if (frame !== null) cancelAnimationFrame(frame);
@@ -444,6 +497,7 @@
     window.addEventListener('resize', sync);
     reduced.addEventListener('change', () => {
       leave();
+      verified=false;
       tiltX = tiltY = push = travel = 0;
       stage.style.transform = '';
       dirty = true;
@@ -451,7 +505,9 @@
     });
     canvas.addEventListener('webglcontextlost', e => {
       e.preventDefault();
-      ready = false;
+      ready = verified = false;
+      particles = 0;
+      uniform.Size = null;
       unavailable = true;
       sync();
     });
@@ -459,6 +515,7 @@
       unavailable = false;
       sync();
     });
+    // 저전력 모드에서도 정지 그래픽은 HTML에 남습니다.
     if ('ResizeObserver' in window) new ResizeObserver(sync).observe(canvas);
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(([entry]) => {
@@ -490,10 +547,10 @@
   let lastSection, pending;
   function highlight() {
     pending = false;
-    mast.classList.toggle('compact', window.scrollY > 28);
     const current = destinations.filter(el => el.getBoundingClientRect().top <= innerHeight * .34);
     let section = current.length ? current[current.length - 1].id : 'top';
     if (window.scrollY + innerHeight >= document.documentElement.scrollHeight - 3) section = 'contact';
+    mast.classList.toggle('compact', window.scrollY > 28);
     if (section === lastSection) return;
     lastSection = section;
     const group = { honors:'news' };
@@ -511,7 +568,7 @@
   }
   window.addEventListener('scroll',requestHighlight,{passive:true});
   window.addEventListener('resize',requestHighlight);
-  highlight();
+  window.addEventListener('pageshow', requestHighlight);
 
   // 대화창을 열면 배경 3D 렌더링을 멈추고, 닫으면 원래 요소로 포커스가 돌아갑니다.
   function openDialog(dialog) {
@@ -552,108 +609,135 @@
   }));
   pdf.addEventListener('close',()=>doc.replaceChildren());
 
-  // 체험 전용 예문입니다. 연구 결과나 실제 학생 문장을 사용하지 않습니다.
+  // 체험용 문장은 실험 문장과 구분합니다. 0~4단계는 연구의 N/A/B/C/D에 해당합니다.
   const examples = [
     {
       before:'She ', wrong:'go', right:'goes', after:' to school every morning.',
-      hint:tr('주어가 ‘She’이고 현재 시제예요. 동사 끝에 무엇을 붙여야 할까요?', 'The subject is “She”. How does that change the verb in the present tense?'),
-      reason:tr('주어가 3인칭 단수라서 ‘go’를 ‘goes’로 바꿔요.', 'Use “goes” to agree with the third-person singular subject.')
+      type:tr('주어와 동사의 수가 맞지 않아요.','Check subject–verb agreement.'),
+      hint:tr('주어가 She이고 현재 시제예요. 동사 끝에 어떤 어미가 필요할까요?', 'The subject is singular. What ending does the verb need in the present tense?'),
+      reason:tr('주어가 3인칭 단수여서 go를 goes로 바꿔요.', 'Use “goes” to agree with “She” in the present tense.')
     },
     {
       before:'I ', wrong:'see', right:'saw', after:' a fox yesterday.',
-      hint:tr('‘yesterday’가 나타내는 시간에 맞게 동사를 바꿔 보세요.', 'The word “yesterday” tells you when it happened. Which tense fits?'),
-      reason:tr('어제 일어난 일이므로 ‘see’의 과거형인 ‘saw’를 써요.', 'It happened yesterday, so use “saw”, the past tense of “see”.')
+      type:tr('동사의 시제가 맞지 않아요.','Check the verb tense.'),
+      hint:tr('yesterday에 맞게 동사를 과거형으로 바꿔 보세요.', 'Use the past tense to match “yesterday”.'),
+      reason:tr('어제 본 일이므로 see의 과거형인 saw를 써요.', 'Change “see” to its past tense, “saw”.')
     },
     {
       before:'We packed three ', wrong:'box', right:'boxes', after:' for the trip.',
-      hint:tr('상자가 세 개라면 ‘box’의 끝은 어떻게 달라질까요?', 'The number three tells you how many there are. What ending does “box” need?'),
-      reason:tr('상자가 여러 개이므로 ‘box’ 뒤에 ‘es’를 붙여 ‘boxes’로 써요.', 'There is more than one box. Add “es” to form “boxes”.')
+      type:tr('명사의 단수와 복수를 살펴보세요.','Check whether the noun is singular or plural.'),
+      hint:tr('상자가 세 개예요. x로 끝나는 단어를 복수형으로 바꿔 보세요.', 'You have three items. How do nouns ending in x form the plural?'),
+      reason:tr('세 개를 나타내려면 box에 es를 붙여 boxes로 써요.', 'Add “es” to “box” to make the plural “boxes”.')
     }
   ];
   const exercise = one('.exercise');
-  const modes = all('.choices button');
-  let example = 0, mode = 0;
-  function flip(el) {
-    if (reduced.matches || paused || !el.animate) return;
-    el.animate([{opacity:.3,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration:260,easing:'ease-out'});
-  }
-  function showExample() {
-    const item = examples[example];
-    const mark = document.createElement('mark');
-    mark.textContent = mode === 2 ? item.right : item.wrong;
-    const sentence = one('.sentence');
-    sentence.replaceChildren(item.before,mark,item.after);
-    exercise.dataset.mode = mode;
-    modes.forEach((b,i)=>b.setAttribute('aria-pressed',i === mode));
-    const clue = tr('‘'+item.wrong+'’가 있는 자리를 다시 살펴보세요.', 'Take another look at the word “'+item.wrong+'”.');
-    one('#reply').textContent = [clue, item.hint, item.reason][mode];
-    one('.count',exercise).textContent = countText(example,examples.length);
-    flip(mark);
-    flip(one('#reply'));
-  }
+  const levels = all('[data-level]');
+  const slider = one('#level');
+  const rates = all('#rates tbody tr').map(row=>all('td',row).map(cell=>Number(cell.textContent)));
+  const scores = all('.score');
+  let example=0;
   function countText(i,total) {
-    const digits = x => String(x).padStart(2,'0');
+    const digits = x=>String(x).padStart(2,'0');
     return digits(i+1)+' / '+digits(total);
   }
-  modes.forEach((button,i)=>button.addEventListener('click',()=>{mode=i; showExample();}));
+  function flip(el) {
+    if (!reduced.matches && !paused && el.animate)
+      el.animate([{opacity:.55,transform:'translateY(3px)'},{opacity:1,transform:'translateY(0)'}],{duration:220,easing:'ease-out'});
+  }
+  function showExample() {
+    const m=slider.valueAsNumber;
+    const item=examples[example];
+    const mark=document.createElement('mark');
+    mark.textContent=m===4 ? item.right : item.wrong;
+    one('.sentence').replaceChildren(item.before,mark,item.after);
+    exercise.dataset.mode=m;
+    one('.count',exercise).textContent=countText(example,examples.length);
+    const locate=tr('‘'+item.wrong+'’가 있는 자리를 살펴보세요.', 'Look at the word “'+item.wrong+'”.');
+    one('#reply').textContent=[tr('도움 없이 직접 틀린 곳을 찾아보세요.', 'Try to find the error on your own.'),locate,item.type,item.hint,item.reason][m];
+  }
+  function setLevel(value) {
+    slider.value=value;
+    const m=slider.valueAsNumber;
+    const name=levels[m].textContent;
+    const pct=m*25+'%';
+    one('.rail').style.setProperty('--fill',pct);
+    slider.setAttribute('aria-valuetext',m+' · '+name);
+    one('.level-code').textContent=m+' / 4';
+    levels.forEach((button,i)=>button.setAttribute('aria-pressed',i===m));
+    one('.condition').textContent=name;
+    scores.forEach((el,i)=>{
+      const rate=rates[i][m];
+      el.style.setProperty('--rate',rate+'%');
+      one('strong',el).textContent=rate.toFixed(1)+'%';
+    });
+    all('#rates tr').forEach(row=>Array.from(row.cells).forEach((cell,i)=>cell.classList.toggle('selected',i===m+1)));
+    showExample();
+  }
+  slider.addEventListener('input',()=>setLevel(slider.value));
+  levels.forEach(b=>b.addEventListener('click',()=>setLevel(b.dataset.level)));
   all('[data-step]',exercise).forEach(b=>b.addEventListener('click',()=>{
-    example = (example + Number(b.dataset.step) + examples.length) % examples.length;
-    mode = 0;
+    example=(example+Number(b.dataset.step)+examples.length)%examples.length;
     showExample();
     flip(one('.sentence'));
   }));
+  setLevel(slider.value);
 
-  // 저장소의 연구 자료와 구분되는 장식용 도형입니다. 각각 한 점, 두 파동, 세 고리를 그립니다.
-  function illustration(svg) {
-    const ns = 'http://www.w3.org/2000/svg';
-    const kind = svg.dataset.shape;
-    const uid = 'ink-'+kind;
-    const gradient = document.createElementNS(ns,'linearGradient');
-    gradient.id = uid;
-    const colors = kind === 'audit' ? ['#489cff','#afefff','#329cd9'] :
-      kind === 'focus' ? ['#ff8746','#ffbc8e','#ffe0ae'] : ['#ff995a','#ead5c5','#5cc7ff'];
-    colors.forEach((color,i)=>{
-      const stop = document.createElementNS(ns,'stop');
-      stop.setAttribute('offset',i/2);
-      stop.setAttribute('stop-color',color);
-      gradient.append(stop);
-    });
-    svg.append(gradient);
-    for(let i=0; i<33; i++) {
-      const line = document.createElementNS(ns,'path');
-      const a = i/32;
-      const t = a*2-1;
-      let d;
-      if(kind==='audit') {
-        d='M8 '+(85+t*19)+' C84 '+(-60+110*a)+' 106 '+(246-145*a)+' 174 '+(98-t*17)+' S255 '+(-34+135*a)+' 332 '+(79+t*20);
-      } else if (kind==='focus') {
-        d='M18 '+(85+70*t)+' C119 '+(103+72*t)+' 164 '+(85-100*t)+' 209 85 S285 '+(85+32*t)+' 322 '+(85+t*12);
-      } else {
-        d='';
-        for(let j=0;j<=132;j++) {
-          const u = j/132*Math.PI*2;
-          const x = 170+(105+26*t)*Math.sin(2*u+.38*t);
-          const y = 85+(60+10*t)*Math.cos(3*u+.4*t);
-          d+=(j?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);
-        }
-      }
-      line.setAttribute('d',d);
-      line.setAttribute('stroke','url(#'+uid+')');
-      line.setAttribute('opacity',kind === 'collaboration' ? '.38' : String(.38+.47*a));
-      if (i%4===0) line.setAttribute('stroke-dasharray','1 4');
-      svg.append(line);
-      // 구역이 처음 보일 때 세 점이 각 곡선을 한 번씩 따라갑니다.
-      if (i === 8 || i === 16 || i === 24) {
-        const dot = line.cloneNode(false);
-        dot.setAttribute('class','traveller');
-        dot.setAttribute('pathLength','100');
-        dot.setAttribute('stroke-dasharray','.1 101');
-        dot.style.setProperty('--step',i / 32 + 's');
-        svg.append(dot);
-      }
-    }
+  // 포트폴리오 전용 체험. 예시 CSV만 검사하고 브라우저 안에서 평균을 구합니다.
+  const lesson=one('#lesson');
+  const watch=one('.watch');
+  const run=one('.run');
+  const output=one('.output');
+  const fileLabel=one('#csv-name');
+  const csv={'scores.csv':'score\n72\n81\n95'};
+  let step=0, playing=false, timeout;
+  function showLesson(n) {
+    step=n;
+    lesson.dataset.step=n;
+    fileLabel.textContent=n<2 ? '"score.csv"' : '"scores.csv"';
+    const file=csv[fileLabel.textContent.slice(1,-1)];
+    const pts=file ? file.trim().split('\n').slice(1).map(Number) : [];
+    const mean=pts.length ? (pts.reduce((a,b)=>a+b,0)/pts.length).toFixed(2) : '';
+    const info=[
+      tr('학생에게 보내기 전에 수업 자료를 점검해 보세요.', 'Check this lesson before sharing it with a class.'),
+      tr('score.csv가 없습니다. 폴더에는 scores.csv가 있어요.', 'File not found. The folder contains “scores.csv”, with an extra s.'),
+      tr('파일 이름을 맞췄습니다. 평균을 확인해 보세요.', 'File name fixed. Now check the class average.'),
+      tr('점수 72, 81, 95의 평균은 ', 'Mean of 72, 81 and 95: ')+mean
+    ];
+    output.textContent=info[n];
+    run.textContent=[tr('자료 점검하기','Check lesson'),tr('파일명 고치기','Fix file name'),tr('평균 계산하기','Calculate mean'),tr('다시 해보기','Try again')][n];
   }
-  all('.lines').forEach(illustration);
+  function stopDemo(){
+    clearTimeout(timeout);
+    playing=false;
+    watch.setAttribute('aria-pressed','false');
+    one('span',watch).textContent=tr('15초 시연 보기','Play 15s demo');
+    lesson.classList.remove('playing');
+  }
+  function advance(){
+    if(!playing)return;
+    if(step===3) {stopDemo();return;}
+    showLesson(step+1);
+    timeout=setTimeout(advance,step===3 ? 5000 : 3500);
+  }
+  watch.addEventListener('click',()=>{
+    if(playing){stopDemo();return;}
+    showLesson(0);
+    playing=true;
+    watch.setAttribute('aria-pressed','true');
+    one('span',watch).textContent=tr('시연 중지','Stop demo');
+    lesson.classList.add('playing');
+    if(lesson.getBoundingClientRect().bottom>innerHeight)
+      lesson.scrollIntoView({block:'center',behavior:'instant'});
+    timeout=setTimeout(advance,3000);
+  });
+  run.addEventListener('click',()=>{stopDemo();showLesson((step+1)%4)});
+  one('.reset').addEventListener('click',()=>{stopDemo();showLesson(0)});
+  if('IntersectionObserver' in window) new IntersectionObserver(entries=>{
+    if(!entries[0].isIntersecting && playing)stopDemo();
+  }).observe(one('.project'));
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopDemo()});
+  showLesson(0);
+
 
   // 모션 효과가 꺼져 있거나 자바스크립트가 실행되지 않아도 본문은 보입니다.
   if ('IntersectionObserver' in window) {
@@ -786,10 +870,11 @@
       picture.alt = pictures[slide].alt;
     }
   }
-  all('.screen-open, .zoom').forEach(button=>button.addEventListener('click',()=>{
+  one('.zoom').addEventListener('click',()=>{
+    stopDemo();
     openDialog(viewer);
     setSlide(slide);
-  }));
+  });
   for(const panel of [gallery,viewer]) {
     all('[data-step]',panel).forEach(button=>button.addEventListener('click',()=>setSlide(slide+Number(button.dataset.step))));
     panel.addEventListener('keydown',event=>{
